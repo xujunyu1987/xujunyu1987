@@ -1,0 +1,608 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>新澳门六合彩</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:"Microsoft YaHei",sans-serif}
+body{
+    background: #0f5132;
+    color: #222;
+    line-height: 1.7;
+}
+.police-warning{
+    background:#d32f2f;color:#fff;padding:12px 0;text-align:center;font-size:16px;font-weight:bold;
+}
+header{background:#0d6fd3;color:#fff;padding:15px 0;text-align:center;}
+.container{max-width:920px;margin:20px auto;padding:0 15px}
+.box{background:#fff;border-radius:8px;padding:20px;margin-bottom:20px;box-shadow:0 2px 8px rgba(0,0,0,0.08)}
+.box h2{color:#0d6fd3;margin-bottom:15px;padding-bottom:8px;border-bottom:1px solid #eee;font-size:22px;text-align:center;}
+
+.ball{
+    width: 40px;
+    height: 40px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    font-weight:bold;
+    margin: 0 2px;
+    font-size:15px;
+    border-radius:50%;
+    opacity:0;
+    transform:scale(0);
+    transition:all 0.3s ease;
+    line-height: 1.2;
+}
+.ball.show{opacity:1;transform:scale(1)}
+.ball.red{background:#e53e3e;color:#fff}
+.ball.green{background:#38a169;color:#fff}
+.ball.blue{background:#318ce7;color:#fff}
+
+.number-group{
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin:10px 0;
+    flex-wrap: nowrap !important;
+    white-space: nowrap;
+}
+.ball-wrapper{
+    display: inline-block;
+    text-align: center;
+}
+.zodiac-text{
+    display: none;
+}
+
+.issue-display{
+    text-align:center;font-size:32px;margin-bottom:10px;color:#0d6fd3;font-weight:bold;
+}
+.countdown-display{
+    text-align:center;font-size:28px;color:#0d6fd3;margin-top:8px;font-weight:bold;
+}
+
+.record-panel{
+    margin-top:15px;
+}
+.record-toggle{
+    width:100%;padding:10px;background:#0d6fd3;color:#fff;border:none;border-radius:6px;font-size:16px;cursor:pointer;margin-bottom:10px;
+}
+.record-content{
+    display:none;max-height:none !important;overflow:visible !important;
+}
+.record-filters{
+    display:flex;gap:10px;margin-bottom:10px;justify-content:center;
+}
+.filter-btn{
+    padding:6px 12px;border:1px solid #0d6fd3;background:#fff;color:#0d6fd3;border-radius:4px;cursor:pointer;
+}
+.filter-btn.active{
+    background:#0d6fd3;color:#fff;
+}
+
+.item{
+    padding:8px 4px;border-bottom:1px solid #eee;font-size:14px;text-align:center;
+}
+.item .title{
+    margin-bottom:4px;font-weight:bold;color:#333;
+}
+.item .nums{
+    display:flex;gap:4px;justify-content:center;flex-wrap:nowrap;
+}
+.item .num-zodiac{
+    display:inline-flex;flex-direction:column;align-items:center;justify-content:center;min-width:32px;height:40px;border-radius:4px;font-size:12px;font-weight:bold;color:#fff;
+}
+.item .num-zodiac .num{
+    font-size:13px;
+}
+.item .num-zodiac .zodiac{
+    font-size:10px;margin-top:2px;
+}
+.item .num-zodiac.red{background:#e53e3e;}
+.item .num-zodiac.green{background:#38a169;}
+.item .num-zodiac.blue{background:#318ce7;}
+
+.cheat-data{
+    background:#38a169;border-left:4px solid #d32f2f;padding:20px;margin:20px 0;border-radius:6px;font-size:14px;line-height:1.8;white-space:pre-wrap;color:#fff;
+}
+.cheat-title{
+    color:#d32f2f;font-weight:bold;margin-bottom:10px;font-size:15px;
+}
+
+.footer-police{
+    text-align:center;padding:20px 15px;color:#fff;background:#d32f2f;margin-top:30px;font-size:16px;font-weight:bold;line-height:1.6;
+}
+</style>
+</head>
+<body>
+
+<div class="police-warning">
+
+</div>
+
+<header>
+<h1>新澳门六合彩</h1>
+</header>
+
+<div class="container">
+
+<div class="box">
+    <h2>开奖结果</h2>
+    <div id="issueDisplay" class="issue-display">准备开奖</div>
+    <div id="drawArea" class="number-group"></div>
+    <div id="countdownDisplay" class="countdownDisplay">倒计时：01:00</div>
+
+    <div class="record-panel">
+        <button class="record-toggle" onclick="toggleRecord()">点击查看开奖记录 ▼</button>
+        <div class="record-content" id="recordContent">
+            <div class="record-filters">
+                <button class="filter-btn active" onclick="setFilter('default')">号码</button>
+                <button class="filter-btn" onclick="setFilter('singleDouble')">单双</button>
+                <button class="filter-btn" onclick="setFilter('smallLarge')">大小</button>
+            </div>
+            <div id="record-list"></div>
+        </div>
+    </div>
+</div>
+
+<div class="cheat-data">
+<div class="cheat-title">⚠️ 以下资料仅供参考，不作实际开奖结果</div>
+051期:⑨肖∶龙鸡虎蛇兔马猴羊鼠 马01中
+051期:⑦肖∶龙鸡虎蛇兔马猴     马01中
+051期:十码∶03.27.22.46.17 09.02.04.01.47马01中
+051期:平特∶ 牛牛牛              牛42中
+
+052期:⑨肖∶ 虎龙蛇牛狗猪兔鼠猴  蛇38中
+052期:⑦肖∶ 虎龙蛇牛狗猪兔 蛇38中
+052期:⑤肖∶ 虎龙蛇牛狗     蛇38中
+052期:③肖∶ 虎龙蛇         蛇38中
+052期:七尾∶ 3456789        蛇38中
+052期:②波∶绿波+蓝波       蛇38中
+
+053期:⑨肖∶龙猴虎鸡羊兔马蛇鼠 赢88中
+053期:⑦肖∶龙猴虎鸡羊兔马     赢88中
+053期:⑤肖∶龙猴虎鸡羊         赢88中
+053期:③肖∶龙猴虎             赢88中
+053期:①肖∶龙27              赢88中
+053期:十码15.27.11.47.05.17.22.24.16.46
+053期:平特∶牛牛牛             赢88中
+053期:七尾∶3456789           赢88中
+053期:②波∶绿波+红波          赢88中
+
+神嘛稳赚《特围36码》
+02 03 04 06 07 08 09 10 11 12 15 16
+17 18 19 20 21 22 24 26 27 28 29 31
+32 34 35 36 38 40 42 43 44 45 46 48
+
+047期：神码稳赚【特围㊱码】开:兔39准
+02 03 04 05 06 08 09 10 11 12 14 16
+18 19 20 21 22 24 26 28 29 30 31 33
+34 35 36 39 40 41 42 43 45 46 47 48
+
+048期：神码稳赚【特围㊱码】开:羊24准
+01 02 03 05 06 08 09 10 11 13 14 15
+20 21 22 23 24 25 26 27 31 33 34 35
+36 37 39 41 42 43 44 45 46 47 48 49
+
+049期：神码稳赚【特围㊱码】开:马13准
+01 04 05 06 07 08 09 11 13 15 16 18
+19 20 21 22 23 24 25 28 29 30 32 33
+35 36 39 40 41 42 44 45 46 47 48 49
+
+050期：神码稳赚【特围㊱码】开:猴23准
+01 02 03 04 05 06 07 08 09 10 13 14
+15 18 19 20 21 22 23 25 26 27 28 29
+31 34 35 37 38 39 41 44 45 46 47 49
+
+052期：神码稳赚【特围㊱码】开:蛇38准
+01 02 03 05 06 07 09 10 12 13 14 15
+17 18 19 20 22 23 24 25 26 27 29 30
+31 32 33 34 35 38 41 42 45 46 47 48
+
+053期：神码稳赚【特围㊱码】开:？00准
+01 02 03 04 05 08 09 11 12 13 15 16
+17 18 19 20 21 23 24 25 27 28 29 30
+32 38 39 40 41 42 43 44 45 47 48 49
+
+053期:刘伯温→【三肖六码】
+53期∶三肖六码∶鼠蛇码+02.16.34.37.42
+54期∶三肖六码∶？？？
+
+《华丽沦陷》必中七肖∶
+046期:七肖【兔鸡狗牛虎马龙】开兔03准
+047期:七肖【兔蛇龙马猴羊猪】开兔39准
+048期:七肖【羊猪兔猴鼠虎龙】开羊24准
+049期:七肖【鼠虎狗羊牛猴马】开马13准
+050期:七肖【马牛羊蛇猴虎龙】开猴23准
+051期:七肖【鼠牛蛇猴鸡兔虎】开马01错
+052期:七肖【狗兔龙鼠鸡牛马】开蛇38错
+053期:七肖【等待上料发大财】开？00准
+
+《风雨同舟》两波中特
+050期：两波中特【红波防绿波】开:猴23准
+051期：两波中特【红波防蓝波】开:马01准
+052期：两波中特【绿波防红波】开:蛇38准
+053期：两波中特【蓝波防红波】开:？00准
+
+《少年哥行》平特一肖
+050期：*平特一肖*【鸡】开：10准
+051期：*平特一肖*【龙】开：00错
+052期：*平特一肖*【羊】开：00错
+053期：*平特一肖*【马】开：00准
+
+《平地起高风》中特九肖，独家首发
+046期〖九肖中特〗
+【龙鸡狗猴牛马虎兔羊】开：兔03准
+047期〖九肖中特〗
+【猴鼠虎龙兔羊猪马狗】开：兔39准
+048期〖九肖中特〗
+【蛇牛鼠虎猪兔羊马猴】开：羊24准
+049期〖九肖中特〗
+【龙虎鸡鼠狗猪蛇牛兔】开：马13错
+050期〖九肖中特〗
+【兔狗羊龙鼠猪蛇猴牛】开：猴23准
+051期〖九肖中特〗
+【马羊虎鸡猴蛇猪兔狗】开：马01准
+052期〖九肖中特〗
+【猪羊蛇鸡马猴鼠狗龙】开：蛇38准
+053期〖九肖中特〗
+【龙兔鼠猪鸡羊虎蛇狗】开:？00准
+
+《一路顺风》13码中特
+052期【原创13码特围】开蛇38中
+33.34.35.36.37.38.39.40.41.42.43.46.47
+053期【原创13码特围】开？00中
+09.14.15.16.21.22.23.24.25.26.31.32.33
+
+《万万没想到》家禽野兽
+044期:家禽野兽【野兽+猪鸡】开:猪19准
+045期:家禽野兽【家禽+虎蛇】开:蛇01准
+046期:家禽野兽【野兽+鸡羊】开:兔03准
+047期:家禽野兽【野兽+猪鸡】开:兔39准
+048期:家禽野兽【家禽+虎兔】开:羊24准
+049期:家禽野兽【家禽+虎鼠】开:马13准
+050期:家禽野兽【家禽+蛇兔】开:猴23错
+051期:家禽野兽【家禽+鼠兔】开:马01准
+052期:家禽野兽【家禽+蛇兔】开:蛇38准
+053期:家禽野兽【野兽+马狗】开:？00准
+
+046期一句真言:红衣美女似天仙
+真言解释：红解红波或者红肖鼠马鸡兔，美女解女肖蛇羊鸡兔，天解天肖兔马猴猪牛龙，天仙代表生肖蛇。
+真言解肖主前:鼠鸡兔蛇龙猪 開:兔03
+047期一句真言:花红柳绿四季春
+真言解释：红绿各指波色，花带草字头解吃草的生肖兔羊牛马。四解狗兔，春解得春肖虎兔龙。
+真言解肖主前:兔羊虎狗龙马 開:兔39
+048期一句真言:欲作家书意万重
+真言解释：欲作家书意万重，家书，家禽:牛马羊鸡狗猪。
+真言解肖主前:牛马羊鸡狗猪 開:羊24
+049期一句真言:天降瑞雪农家乐
+真言解释：天降瑞雪农家乐
+真言解肖主前:牛马羊鸡狗猪 開:马13
+050期一句真言:夏雨阵阵淋大地
+真言解释：夏解夏肖蛇马羊，雨解雨肖猪鼠牛，淋带水解水肖猪鼠，大解大数，地解土肖牛羊龙狗。
+真言解肖主前:蛇马羊龙狗鼠 開:猴23
+051期一句真言:敢笑黄巢不丈夫
+真言解释：丈夫解男肖，龙虎鼠猴牛马狗。
+真言解肖主前:龙虎鼠猴牛马狗 開:马01
+052期一句真言:野渡无人舟自横
+真言解释：野渡无人舟自横，野肖鼠虎兔龙蛇猴。
+真言解肖主前:鼠虎兔龙蛇猴 開:蛇38
+053期一句真言:红花烂漫报春美
+真言解释：红解红波或者红肖鼠马鸡兔，烂带火解火肖蛇马，漫带水解水肖猪鼠，春解春肖虎兔龙，美解女肖蛇羊鸡兔。
+真言解肖主前:鼠马鸡兔羊猪 開:？00准
+
+《华仔五肖》
+045期:五肖中特【鼠虎蛇羊龙】开:蛇01准
+046期:五肖中特【龙狗鸡兔羊】开:兔03准
+047期:五肖中特【羊马虎兔鸡】开:兔39准
+048期:五肖中特【鼠虎蛇羊龙】开:羊24准
+049期:五肖中特【龙兔羊鼠牛】开:马13错
+050期:五肖中特【狗猴牛羊鼠】开:猴23准
+051期:五肖中特【龙兔鸡马猪】开:马01准
+052期:五肖中特【虎兔牛鸡鼠】开:蛇38错
+053期:五肖中特【兔狗鼠龙牛】开:？00准
+
+《东成西就》琴棋书画中特
+040期:琴棋书画肖【书画琴】开:虎16准
+041期:琴棋书画肖【书画琴】开:马36准
+042期:琴棋书画肖【书琴棋】开:虎16准
+043期:琴棋书画肖【琴书画】开:蛇13准
+044期:琴棋书画肖【书画棋】开:猪19准
+045期:琴棋书画肖【画琴棋】开:蛇01准
+046期:琴棋书画肖【琴棋画】开:兔03准
+047期:琴棋书画肖【书琴画】开:兔39准
+048期:琴棋书画肖【画琴棋】开:羊24准
+049期:琴棋书画肖【画棋琴】开:马13错
+050期:琴棋书画肖【书画琴】开:猴23准
+051期:琴棋书画肖【书画琴】开:马01准
+052期:琴棋书画肖【书琴棋】开:蛇38准
+053期:琴棋书画肖【琴书画】开:？00准
+
+048期管家婆一句话解六肖12码
+精解六肖：猴牛猪羊鼠狗
+精解12码：47.23.18.30.20.32.24.36.31.43.09.21
+049期管家婆一句话解六肖12码
+精解六肖：龙牛马羊虎猪
+精解12码：39.27.06.18.49.25.24.36.17.05.32.20
+050期管家婆一句话解六肖12码
+精解六肖：龙鸡狗猴牛马
+精解12码：15.39.10.34.09.45.11.47.42.30.37.49
+051期管家婆一句话解六肖12码
+精解六肖：牛鸡狗马虎蛇
+精解12码：42.30.22.34.21.33.13.25.41.05.26.38
+052期管家婆一句话解六肖12码
+精解六肖：猪狗猴羊鼠虎
+精解12码：20.32.09.21.23.35.48.36.07.19.41.05
+053期管家婆一句话解六肖12码
+精解六肖：鸡鼠猪蛇兔羊
+精解12码：22.34.07.19.32.44.14.26.16.04.12.24
+
+《哥只是传说》绝杀7码
+048期:绝杀七码
+【03.18.19.20.27.28.32】开:羊24准
+049期:绝杀七码
+【03.04.16.17.23.26.48】开:马13准
+050期:绝杀七码
+【03.20.24.25.26.27.28】开:猴23准
+051期:绝杀七码
+【05.09.24.28.36.38.42】开:马01准
+052期:绝杀七码
+【05.08.13.14.15.16.17】开:蛇38准
+053期:绝杀七码
+【16.19.20.21.22.23.24】开:？00准
+
+《画地为牢》绝杀一头
+042期:绝杀①头【0头】开:虎16准
+043期:绝杀①头【3头】开:蛇13准
+044期:绝杀①头【0头】开:猪19准
+045期:绝杀①头【3头】开:蛇01准
+046期:绝杀①头【2头】开:兔03准
+047期:绝杀①头【4头】开:兔39准
+048期:绝杀①头【3头】开:羊24准
+049期:绝杀①头【0头】开:马13准
+050期:绝杀①头【4头】开:猴23准
+051期:绝杀①头【3头】开:马01准
+052期:绝杀①头【0头】开:蛇38准
+053期:绝杀①头【3头】开:？00准
+
+《人生如戏》绝杀半波
+346期:绝杀半波【绿双】开:兔03准
+347期:绝杀半波【蓝双】开:蛇13准
+048期:绝杀半波【蓝单】开:羊24准
+049期:绝杀半波【红双】开:马13准
+050期:绝杀半波【绿双】开:猴23准
+051期:绝杀半波【绿双】开:马01准
+052期:绝杀半波【红单】开:蛇38准
+053期:绝杀半波【蓝单】开:？00准
+</div>
+
+</div>
+
+<div class="footer-police">
+纯属娱乐，远离赌博，从我做起！<br>
+<br>
+
+</div>
+
+<script>
+const zodiacMap = {
+    "01":"马","02":"蛇","03":"龙","04":"兔","05":"虎","06":"牛","07":"鼠","08":"猪","09":"狗","10":"鸡","11":"猴","12":"羊",
+    "13":"马","14":"蛇","15":"龙","16":"兔","17":"虎","18":"牛","19":"鼠","20":"猪","21":"狗","22":"鸡","23":"猴","24":"羊",
+    "25":"马","26":"蛇","27":"龙","28":"兔","29":"虎","30":"牛","31":"鼠","32":"猪","33":"狗","34":"鸡","35":"猴","36":"羊",
+    "37":"马","38":"蛇","39":"龙","40":"兔","41":"虎","42":"牛","43":"鼠","44":"猪","45":"狗","46":"鸡","47":"猴","48":"羊","49":"马"
+};
+
+const colorPools = {
+    red: ["01","02","07","08","12","13","18","19","23","24","29","30","34","35","40","45","46"],
+    green: ["05","06","11","16","17","21","22","27","28","32","33","38","39","43","44","49"],
+    blue: ["03","04","09","10","14","15","20","25","26","31","36","37","41","42","47","48"]
+};
+
+let allRecords = [];
+let countdownTimer = null;
+let currentFilter = 'default';
+let isDrawing = false;
+let hasDrawnToday = false; // 新增：标记当天是否已开奖
+
+// 获取今日日期和期数（自动计算）
+const today = new Date();
+const todayDateStr = today.toISOString().split('T')[0];
+const todayIssueNum = 53 + Math.floor((today - new Date('2026-02-22')) / (24 * 60 * 60 * 1000));
+const todayIssue = `第${String(todayIssueNum).padStart(2, '0')}期`;
+const todayNumbers = ["35","16","22","07","34","41","10"]; // 今日开奖号码（可按需修改）
+
+// 历史数据（包含今日数据）
+const historyData = [
+{"date":"2026-01-01","issue":"第01期","nums":["03","07","12","19","26","33","18"]},
+{"date":"2026-01-02","issue":"第02期","nums":["02","09","15","22","28","35","47"]},
+{"date":"2026-01-03","issue":"第03期","nums":["05","11","18","25","31","38","12"]},
+{"date":"2026-01-04","issue":"第04期","nums":["01","08","14","21","29","36","42"]},
+{"date":"2026-01-05","issue":"第05期","nums":["04","10","17","23","30","37","09"]},
+{"date":"2026-01-06","issue":"第06期","nums":["06","13","20","27","32","39","46"]},
+{"date":"2026-01-07","issue":"第07期","nums":["02","07","15","21","28","34","11"]},
+{"date":"2026-01-08","issue":"第08期","nums":["03","09","16","22","29","35","41"]},
+{"date":"2026-01-09","issue":"第09期","nums":["01","08","14","20","27","33","24"]},
+{"date":"2026-01-10","issue":"第10期","nums":["05","11","18","24","31","38","44"]},
+{"date":"2026-01-11","issue":"第11期","nums":["04","10","17","23","30","36","06"]},
+{"date":"2026-01-12","issue":"第12期","nums":["06","12","19","25","32","39","45"]},
+{"date":"2026-01-13","issue":"第13期","nums":["02","08","15","21","28","34","17"]},
+{"date":"2026-01-14","issue":"第14期","nums":["03","09","16","22","29","35","47"]},
+{"date":"2026-01-15","issue":"第15期","nums":["01","07","14","20","27","33","22"]},
+{"date":"2026-01-16","issue":"第16期","nums":["05","11","18","24","31","38","44"]},
+{"date":"2026-01-17","issue":"第17期","nums":["04","10","17","23","30","36","15"]},
+{"date":"2026-01-18","issue":"第18期","nums":["06","12","19","25","32","39","45"]},
+{"date":"2026-01-19","issue":"第19期","nums":["02","08","15","21","28","34","08"]},
+{"date":"2026-01-20","issue":"第20期","nums":["03","09","16","22","29","35","47"]},
+{"date":"2026-01-21","issue":"第21期","nums":["01","07","14","20","27","33","19"]},
+{"date":"2026-01-22","issue":"第22期","nums":["05","11","18","24","31","38","44"]},
+{"date":"2026-01-23","issue":"第23期","nums":["04","10","17","23","30","36","05"]},
+{"date":"2026-01-24","issue":"第24期","nums":["06","12","19","25","32","39","45"]},
+{"date":"2026-01-25","issue":"第25期","nums":["02","08","15","21","28","34","23"]},
+{"date":"2026-01-26","issue":"第26期","nums":["03","09","16","22","29","35","47"]},
+{"date":"2026-01-27","issue":"第27期","nums":["01","07","14","20","27","33","14"]},
+{"date":"2026-01-28","issue":"第28期","nums":["05","11","18","24","31","38","44"]},
+{"date":"2026-01-29","issue":"第29期","nums":["04","10","17","23","30","36","02"]},
+{"date":"2026-01-30","issue":"第30期","nums":["06","12","19","25","32","39","45"]},
+{"date":"2026-01-31","issue":"第31期","nums":["02","08","15","21","28","34","21"]},
+{"date":"2026-02-01","issue":"第32期","nums":["03","09","16","22","29","35","47"]},
+{"date":"2026-02-02","issue":"第33期","nums":["01","07","14","20","27","33","16"]},
+{"date":"2026-02-03","issue":"第34期","nums":["05","11","18","24","31","38","44"]},
+{"date":"2026-02-04","issue":"第35期","nums":["04","10","17","23","30","36","07"]},
+{"date":"2026-02-05","issue":"第36期","nums":["06","12","19","25","32","39","45"]},
+{"date":"2026-02-06","issue":"第37期","nums":["02","08","15","21","28","34","20"]},
+{"date":"2026-02-07","issue":"第38期","nums":["03","09","16","22","29","35","47"]},
+{"date":"2026-02-08","issue":"第39期","nums":["01","07","14","20","27","33","13"]},
+{"date":"2026-02-09","issue":"第40期","nums":["05","11","18","24","31","38","44"]},
+{"date":"2026-02-10","issue":"第41期","nums":["04","10","17","23","30","36","04"]},
+{"date":"2026-02-11","issue":"第42期","nums":["06","12","19","25","32","39","45"]},
+{"date":"2026-02-12","issue":"第43期","nums":["02","08","15","21","28","34","25"]},
+{"date":"2026-02-13","issue":"第44期","nums":["03","09","16","22","29","35","47"]},
+{"date":"2026-02-14","issue":"第45期","nums":["01","07","14","20","27","33","10"]},
+{"date":"2026-02-15","issue":"第46期","nums":["05","11","18","24","31","38","44"]},
+{"date":"2026-02-16","issue":"第47期","nums":["04","10","17","23","30","36","01"]},
+{"date":"2026-02-17","issue":"第48期","nums":["06","12","19","25","32","39","45"]},
+{"date":"2026-02-18","issue":"第49期","nums":["02","08","15","21","28","34","19"]},
+{"date":"2026-02-19","issue":"第50期","nums":["03","09","16","22","29","35","47"]},
+{"date":"2026-02-20","issue":"第51期","nums":["01","07","14","20","27","33","23"]},
+{"date":"2026-02-21","issue":"第52期","nums":["35","16","22","07","34","41","10"]},
+{"date": todayDateStr,"issue": todayIssue, "nums": todayNumbers}
+];
+
+function toggleRecord() {
+    const content = document.getElementById('recordContent');
+    const toggle = document.querySelector('.record-toggle');
+    if (content.style.display === 'block') {
+        content.style.display = 'none';
+        toggle.textContent = '点击查看开奖记录 ▼';
+    } else {
+        content.style.display = 'block';
+        toggle.textContent = '点击关闭开奖记录 ▲';
+    }
+}
+
+function setFilter(mode) {
+    currentFilter = mode;
+    document.querySelectorAll('.filter-btn').forEach(btn => btn.classList.remove('active'));
+    event.target.classList.add('active');
+    renderRecords();
+}
+
+function getColor(num){
+    if(colorPools.red.includes(num)) return 'red';
+    if(colorPools.green.includes(num)) return 'green';
+    if(colorPools.blue.includes(num)) return 'blue';
+    return 'blue';
+}
+
+function renderBallsSlow(container, nums){
+    container.innerHTML = '';
+    nums.forEach((num, idx) => {
+        const wrap = document.createElement('div');
+        wrap.className = 'ball-wrapper';
+        const ball = document.createElement('div');
+        ball.className = `ball ${getColor(num)}`;
+        const z = zodiacMap[num];
+        ball.innerHTML = `${num}<br><span style="font-size:10px;">${z}</span>`;
+        wrap.appendChild(ball);
+        container.appendChild(wrap);
+        setTimeout(() => {
+            ball.classList.add('show');
+        }, idx * 300);
+    });
+}
+
+function doDrawToday(){
+    if(isDrawing || hasDrawnToday) return; // 防止重复开奖
+    isDrawing = true;
+    hasDrawnToday = true; // 标记当天已开奖
+
+    document.getElementById('issueDisplay').innerText = '开奖中...';
+    renderBallsSlow(document.getElementById('drawArea'), todayNumbers);
+
+    setTimeout(() => {
+        document.getElementById('issueDisplay').innerText = todayIssue;
+        loadHistory(); // 重新加载历史记录，包含今日数据
+        isDrawing = false;
+    }, 7 * 300 + 500);
+}
+
+function loadHistory(){
+    allRecords = [...historyData].reverse();
+    renderRecords();
+}
+
+function renderRecords(){
+    const list = document.getElementById('record-list');
+    list.innerHTML = '';
+    allRecords.forEach(r=>{
+        const item = document.createElement('div');
+        item.className = 'item';
+        let html = `<div class="title">${r.issue} ${r.date}</div><div class="nums">`;
+        r.nums.forEach(num=>{
+            const n = parseInt(num);
+            if(currentFilter === 'default'){
+                const z = zodiacMap[num];
+                const c = getColor(num);
+                html += `<span class="num-zodiac ${c}"><span class="num">${num}</span><span class="zodiac">${z}</span></span>`;
+            }else if(currentFilter === 'singleDouble'){
+                const t = n%2===1 ? '单' : '双';
+                const cls = n%2===1 ? 'red' : 'blue';
+                html += `<span class="num-zodiac ${cls}">${t}</span>`;
+            }else if(currentFilter === 'smallLarge'){
+                const t = n<=24 ? '小' : '大';
+                const cls = n<=24 ? 'green' : 'red';
+                html += `<span class="num-zodiac ${cls}">${t}</span>`;
+            }
+        });
+        html += `</div>`;
+        item.innerHTML = html;
+        list.appendChild(item);
+    });
+}
+
+function startCountdownTo2130(){
+    clearInterval(countdownTimer);
+    countdownTimer = setInterval(() => {
+        const now = new Date();
+        const h = now.getHours();
+        const m = now.getMinutes();
+        const s = now.getSeconds();
+
+        // 计算距离21:30的秒数（跨天自动计算）
+        let left = (21 - h) * 3600 + (30 - m) * 60 - s;
+        if (left < 0) left += 24 * 3600;
+
+        // 格式化倒计时显示
+        const hh = String(Math.floor(left / 3600)).padStart(2, '0');
+        const mm = String(Math.floor((left % 3600) / 60)).padStart(2, '0');
+        const ss = String(left % 60).padStart(2, '0');
+        document.getElementById('countdownDisplay').innerText = `距今晚开奖：${hh}:${mm}:${ss}`;
+
+        // 21:30准时开奖（5秒内只执行一次）
+        if (h === 21 && m === 30 && s < 5 && !hasDrawnToday) {
+            doDrawToday();
+        }
+
+        // 每天00:00重置开奖标记
+        if (h === 0 && m === 0 && s < 5) {
+            hasDrawnToday = false;
+        }
+    }, 1000);
+}
+
+// 页面加载完成后初始化
+window.onload = function(){
+    loadHistory();
+    startCountdownTo2130();
+    
+    // 调试用：如果当前时间已过21:30，直接显示今日开奖结果
+    const now = new Date();
+    if (now.getHours() >= 21 && now.getMinutes() >= 30 && !hasDrawnToday) {
+        doDrawToday();
+    }
+};
+</script>
+</body>
+</html>
